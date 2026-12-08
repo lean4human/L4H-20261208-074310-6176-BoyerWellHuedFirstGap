@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-074310-6176-BoyerWellHuedFirstGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple graph and let $k$ be a positive integer. A vertex set $S$ is maximal for induced $k$-colorability if $G[S]$ has a proper coloring with at most $k$ colors and no strict superset of $S$ induces a $k$-colorable subgraph. Each vertex set can be colored independently when testing colorability. The graph $G$ is well-hued if for every $k\\ge 1$ all these maximal sets have the same cardinality $a_k$.\n\nFor every pair of natural numbers $a_1,j$ with $4\\le j\\le a_1-2$, does there exist a finite connected well-hued simple graph $G$ with first term $a_1$ and second term $a_2=a_1+j$?",
+          "title": "Existence of connected well-hued graphs with a prescribed first gap",
+          "value": "The question asks which differences between the first two well-hued sequence terms can be realized by a connected graph when the first term is prescribed."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单图，$k$ 为正整数。若顶点集 $S$ 满足以下条件，则称它对诱导 $k$ 可着色性按包含关系极大。诱导子图 $G[S]$ 可用至多 $k$ 种颜色正常着色，且 $S$ 的任何真超集都不诱导 $k$ 可着色子图。检验可着色性时，每个顶点集都可独立着色。若图 $G$ 对每个 $k\\ge 1$ 的所有这类极大集合均有同一大小 $a_k$，则称它为良着色图。\n\n对每对自然数 $a_1,j$，若 $4\\le j\\le a_1-2$，是否存在有限连通的良着色简单图 $G$，使其序列首项为 $a_1$，第二项为 $a_2=a_1+j$？",
+          "title": "指定首差的连通良着色图存在性",
+          "value": "给定良着色序列的首项，此题询问连通图能否实现指定区间内的每一个首差。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Geoffrey Boyer",
+          "Kirsti Kuenzel",
+          "Jeremy Lyle",
+          "Ryan Pellico"
+        ],
+        "locator": "arXiv:2506.04993v1, §2.1 final paragraph (printed p. 5) and §5 first paragraph (printed p. 22). Definitions in §1 (p. 1).",
+        "path": "README.md",
+        "prior_credit": "Boyer, Kuenzel, Lyle and Pellico pose the question in 2025. Goddard, Kuenzel and Melville give the corona rule in §3.2 of Well-hued graphs (2022). TrureTuring applies the rule to a clique with pendant vertices and formalizes a connected construction for the entire range in BoyerWellHuedFirstGap.result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8.",
+        "revision": "e85fc848165f4ac80d3e50c60126a674642db165",
+        "sha256": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c"
+      },
+      "state": "preparing",
+      "target_digest": "a6a65d10dc92e07857c48147860bdb0e092bdefaa17cb4cc34911ac5d83d115f"
+    }
+  }
 }

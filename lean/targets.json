@@ -24,6 +24,30 @@
           "value": "给定良着色序列的首项，此题询问连通图能否实现指定区间内的每一个首差。"
         }
       },
+      "review": {
+        "boundary_cases": "Both ends of the interval are included. There are no admissible parameters for a₁≤5. Color count k=1 gives independence. Color counts at or above the chromatic number give the graph order.",
+        "correspondence": {
+          "conclusion": "For each pair there exists a finite connected simple graph with common orders a₁ and a₁+j at one and two colors and a well-hued sequence for every positive color count.",
+          "correspondence": "Every vertex subset in a finite graph is represented by a finset. Maximal with the inclusion order and Colorable on the induced graph give the source definition. The explicit existence of a maximal set follows from finiteness. Type-level finite carriers represent all finite graph isomorphism types. The target equations encode the first two terms.",
+          "definitions": "Finite simple graphs, induced subgraphs, proper colorability with at most k colors, inclusion-maximal vertex sets, and the common cardinality for every positive k.",
+          "hypotheses": "The natural parameters satisfy 4≤j≤a₁−2.",
+          "reviewer": "site-review-5-Fv_kXJ4J_2NqVPqYcVjb_99jYO5pG00oFspXOqwSk",
+          "scope": "The same question is repeated in the conclusion. Conjecture 2, Problem 1 and the final structural questions concern other graph characterization problems.",
+          "source_statement": "arXiv:2506.04993v1, Section 2.1 final question, printed p. 5, and Section 5 first paragraph, printed p. 22. The definition is in Section 1, p. 1."
+        },
+        "dependencies": "The definitions originate in Section 1 of the 2025 paper. Mathlib provides graph and order definitions. The 2022 paper supplies the corona observation, and the pinned upstream Lean result establishes the full existence assertion.",
+        "domains": "Natural numbers a₁,j,k, finite vertex types, simple graphs and finite vertex sets. Colorability uses Fin k as the color type.",
+        "evidence": {
+          "audit_sha256": "ec3889f9492b2f2e1b91724e804c3a06d5dcdad294dad94d08d4d3a328d23c66",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6819b5847f41544e0973b6c508df689ae37d48ccc13b8aec36a225266f69356d"
+        },
+        "nonvacuity": "The first admissible pair (6,4) has a witness by the fixed result, independently checked with the frozen target, and the proof applies to the full interval.",
+        "preparer": "site-publication-e85fc848165f4ac80d3e50c60126a674642db165",
+        "reviewer": "site-review-5-Fv_kXJ4J_2NqVPqYcVjb_99jYO5pG00oFspXOqwSk",
+        "source_sha256": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c",
+        "target_digest": "a6a65d10dc92e07857c48147860bdb0e092bdefaa17cb4cc34911ac5d83d115f"
+      },
       "source": {
         "authors": [
           "Geoffrey Boyer",
@@ -37,7 +61,7 @@
         "revision": "e85fc848165f4ac80d3e50c60126a674642db165",
         "sha256": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a6a65d10dc92e07857c48147860bdb0e092bdefaa17cb4cc34911ac5d83d115f"
     }
   }

@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of natural numbers $a_1,j$ with $4\\le j\\le a_1-2$",
+      "id": "parameter-range",
+      "lean_fragment": "∀ a₁ j : ℕ, 4 ≤ j → j ≤ a₁ - 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite connected well-hued simple graph $G$",
+      "id": "finite-connected-simple-graph",
+      "lean_fragment": "∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (a : ℕ → ℕ),\n      G.Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A vertex set $S$ is maximal for induced $k$-colorability if $G[S]$ has a proper coloring with at most $k$ colors and no strict superset of $S$ induces a $k$-colorable subgraph. Each vertex set can be colored independently when testing colorability.",
+      "id": "maximal-induced-colorability",
+      "lean_fragment": "Maximal (fun T : Finset V => (G.induce (T : Set V)).Colorable k) S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph $G$ is well-hued if for every $k\\ge 1$ all these maximal sets have the same cardinality $a_k$.",
+      "id": "all-positive-colors",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n    (∃ S : Finset V, Maximal (fun T : Finset V => (G.induce (T : Set V)).Colorable k) S) ∧\n    ∀ S : Finset V,\n      Maximal (fun T : Finset V => (G.induce (T : Set V)).Colorable k) S →\n        S.card = a k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with first term $a_1$ and second term $a_2=a_1+j$?",
+      "id": "first-two-terms",
+      "lean_fragment": "a 1 = a₁ ∧ a 2 = a₁ + j ∧ BoyerFirstGap.HasWellHuedSequence G a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e85fc848165f4ac80d3e50c60126a674642db165",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the affirmative existence assertion with both parameters quantified, finite connected simple graph witnesses, and the full common-order condition for every positive color count.",
+      "credit": "Geoffrey Boyer, Kirsti Kuenzel, Jeremy Lyle and Ryan Pellico pose the question in arXiv:2506.04993v1 (June 2025), Section 2.1, p. 5, repeated in Section 5, p. 22. Wayne Goddard, Kirsti Kuenzel and Eileen Melville state the corona rule in Section 3.2 opening paragraph of Well-hued graphs (2022), DOI 10.1016/j.dam.2022.06.010. TrureTuring proves the full affirmative assertion using a clique with pendants and its corona in BoyerWellHuedFirstGap.result at revision 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8.",
+      "motivation": "The first two terms of a well-hued sequence constrain the graph. Boyer, Kuenzel, Lyle and Pellico give connected examples for several first gaps and ask whether every gap in the remaining specified interval can be realized.",
+      "statement": "Let $G$ be a finite simple graph and let $k$ be a positive integer. A vertex set $S$ is maximal for induced $k$-colorability if $G[S]$ has a proper coloring with at most $k$ colors and no strict superset of $S$ induces a $k$-colorable subgraph. Each vertex set can be colored independently when testing colorability. The graph $G$ is well-hued if for every $k\\ge 1$ all these maximal sets have the same cardinality $a_k$.\n\nFor every pair of natural numbers $a_1,j$ with $4\\le j\\le a_1-2$, does there exist a finite connected well-hued simple graph $G$ with first term $a_1$ and second term $a_2=a_1+j$?",
+      "title": "Existence of connected well-hued graphs with a prescribed first gap"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化原问的肯定命题，量化两个参数，要求有限连通简单图，并要求每个正颜色数下所有按包含关系极大的诱导可着色顶点集有相同阶数。",
+      "credit": "Geoffrey Boyer、Kirsti Kuenzel、Jeremy Lyle 与 Ryan Pellico 在 arXiv:2506.04993v1（2025 年 6 月）第 2.1 节第 5 页提出此问，第 5 节第 22 页复述。Wayne Goddard、Kirsti Kuenzel 与 Eileen Melville 在 2022 年《Well-hued graphs》第 3.2 节首段给出冠图规则。TrureTuring 在固定提交 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8 的 BoyerWellHuedFirstGap.result 中用带悬挂顶点的团及其冠图证明全区间的肯定结论。",
+      "motivation": "良着色图序列的首两项限制图的结构。Boyer、Kuenzel、Lyle 与 Pellico 给出若干首差的连通图实例，并询问指定区间的每一个首差是否均可实现。",
+      "statement": "设 $G$ 为有限简单图，$k$ 为正整数。若顶点集 $S$ 满足以下条件，则称它对诱导 $k$ 可着色性按包含关系极大。诱导子图 $G[S]$ 可用至多 $k$ 种颜色正常着色，且 $S$ 的任何真超集都不诱导 $k$ 可着色子图。检验可着色性时，每个顶点集都可独立着色。若图 $G$ 对每个 $k\\ge 1$ 的所有这类极大集合均有同一大小 $a_k$，则称它为良着色图。\n\n对每对自然数 $a_1,j$，若 $4\\le j\\le a_1-2$，是否存在有限连通的良着色简单图 $G$，使其序列首项为 $a_1$，第二项为 $a_2=a_1+j$？",
+      "title": "指定首差的连通良着色图存在性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-074310-6176-BoyerWellHuedFirstGap",
+  "review_scope": {
+    "boundary_cases": "Both ends of the interval are included. There are no admissible parameters for a₁≤5. Color count k=1 gives independence. Color counts at or above the chromatic number give the graph order.",
+    "correspondence": {
+      "conclusion": "For each pair there exists a finite connected simple graph with common orders a₁ and a₁+j at one and two colors and a well-hued sequence for every positive color count.",
+      "correspondence": "Every vertex subset in a finite graph is represented by a finset. Maximal with the inclusion order and Colorable on the induced graph give the source definition. The explicit existence of a maximal set follows from finiteness. Type-level finite carriers represent all finite graph isomorphism types. The target equations encode the first two terms.",
+      "definitions": "Finite simple graphs, induced subgraphs, proper colorability with at most k colors, inclusion-maximal vertex sets, and the common cardinality for every positive k.",
+      "hypotheses": "The natural parameters satisfy 4≤j≤a₁−2.",
+      "reviewer": "site-review-5-Fv_kXJ4J_2NqVPqYcVjb_99jYO5pG00oFspXOqwSk",
+      "scope": "The same question is repeated in the conclusion. Conjecture 2, Problem 1 and the final structural questions concern other graph characterization problems.",
+      "source_statement": "arXiv:2506.04993v1, Section 2.1 final question, printed p. 5, and Section 5 first paragraph, printed p. 22. The definition is in Section 1, p. 1."
+    },
+    "dependencies": "The definitions originate in Section 1 of the 2025 paper. Mathlib provides graph and order definitions. The 2022 paper supplies the corona observation, and the pinned upstream Lean result establishes the full existence assertion.",
+    "domains": "Natural numbers a₁,j,k, finite vertex types, simple graphs and finite vertex sets. Colorability uses Fin k as the color type.",
+    "nonvacuity": "The first admissible pair (6,4) has a witness by the fixed result, independently checked with the frozen target, and the proof applies to the full interval.",
+    "preparer": "site-publication-e85fc848165f4ac80d3e50c60126a674642db165",
+    "reviewer": "site-review-5-Fv_kXJ4J_2NqVPqYcVjb_99jYO5pG00oFspXOqwSk",
+    "source_sha256": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c",
+    "target_digest": "a6a65d10dc92e07857c48147860bdb0e092bdefaa17cb4cc34911ac5d83d115f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Geoffrey Boyer",
+      "Kirsti Kuenzel",
+      "Jeremy Lyle",
+      "Ryan Pellico"
+    ],
+    "locator": "arXiv:2506.04993v1, §2.1 final paragraph (printed p. 5) and §5 first paragraph (printed p. 22). Definitions in §1 (p. 1).",
+    "path": "README.md",
+    "prior_credit": "Boyer, Kuenzel, Lyle and Pellico pose the question in 2025. Goddard, Kuenzel and Melville give the corona rule in §3.2 of Well-hued graphs (2022). TrureTuring applies the rule to a clique with pendant vertices and formalizes a connected construction for the entire range in BoyerWellHuedFirstGap.result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8.",
+    "revision": "e85fc848165f4ac80d3e50c60126a674642db165",
+    "sha256": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c"
+  },
+  "source_digest": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c",
+  "sources": {
+    "README.md": {
+      "sha256": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\n\n/-- The common sizes of the inclusion-maximal induced colorable vertex sets,\nindexed by every positive number of colors. -/\ndef BoyerFirstGap.HasWellHuedSequence {V : Type} (G : SimpleGraph V)\n    (a : ℕ → ℕ) : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    (∃ S : Finset V, Maximal (fun T : Finset V => (G.induce (T : Set V)).Colorable k) S) ∧\n    ∀ S : Finset V,\n      Maximal (fun T : Finset V => (G.induce (T : Set V)).Colorable k) S →\n        S.card = a k\n\ndef wishpool_target_prop : Prop :=\n  ∀ a₁ j : ℕ, 4 ≤ j → j ≤ a₁ - 2 →\n    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V) (a : ℕ → ℕ),\n      G.Connected ∧ a 1 = a₁ ∧ a 2 = a₁ + j ∧ BoyerFirstGap.HasWellHuedSequence G a\n",
+    "state": "preparing",
+    "target_digest": "a6a65d10dc92e07857c48147860bdb0e092bdefaa17cb4cc34911ac5d83d115f"
+  },
+  "target_id": "proposition"
+}

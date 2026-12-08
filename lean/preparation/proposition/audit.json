@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admissible pair is (6,4).",
+      "clause": "parameter-range",
+      "conclusion": "Every admissible pair must have a witness.",
+      "definitions": "Natural subtraction is truncated, and j≥4 makes j≤a₁−2 equivalent to j+2≤a₁.",
+      "dependencies": "Section 2.1, p. 5, and Section 5, p. 22, arXiv:2506.04993v1.",
+      "hypotheses": "Both inclusive bounds are required.",
+      "nonvacuity": "The pair (6,4) was tested in the independent Lean audit.",
+      "quantifiers": "Every pair of natural numbers is quantified.",
+      "scope_and_credit": "Boyer, Kuenzel, Lyle and Pellico pose this full interval in 2025.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finiteness allows representing every vertex subset by a Finset.",
+      "clause": "finite-connected-simple-graph",
+      "conclusion": "Existence of a graph with the required properties.",
+      "definitions": "Fintype supplies a finite vertex enumeration. SimpleGraph has symmetric irreflexive adjacency. Connected is graph-theoretic connectivity.",
+      "dependencies": "Mathlib SimpleGraph and Fintype.",
+      "hypotheses": "The graph is finite, simple and connected.",
+      "nonvacuity": "The fixed theorem constructs a connected corona on 2a₁ vertices.",
+      "quantifiers": "For each admissible pair the witness includes a finite vertex type and a graph.",
+      "scope_and_credit": "The source asks existence. The constructed graph also has order 2a₁.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the property is independence. At k≥χ(G), the whole vertex set is the unique maximal set.",
+      "clause": "maximal-induced-colorability",
+      "conclusion": "The maximal sets are those required by the source.",
+      "definitions": "Colorable k is Nonempty of a coloring into Fin k. Maximal P S means P S and every P T with S≤T satisfies T≤S. The Finset order is inclusion.",
+      "dependencies": "Section 1, p. 1, and Mathlib Maximal and SimpleGraph.Colorable, checked in build/Audit.lean.",
+      "hypotheses": "Colorability is reevaluated separately for each induced graph.",
+      "nonvacuity": "The finite family of colorable vertex sets contains the empty set and has a maximal member for each positive k.",
+      "quantifiers": "Tests every candidate finset and all containing finsets.",
+      "scope_and_credit": "The maximal induced colorable subgraph definition agrees exactly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A maximal set exists by finiteness, including when k exceeds the chromatic number.",
+      "clause": "all-positive-colors",
+      "conclusion": "Each sequence term gives the common size.",
+      "definitions": "HasWellHuedSequence asserts existence of a maximal set and equality of its cardinality with a k for every maximal set.",
+      "dependencies": "Section 1 definition and the upstream result with the same all-k condition.",
+      "hypotheses": "A single sequence a works simultaneously for all positive k.",
+      "nonvacuity": "The pinned corona gives a₁ at k=1 and a₁+j−2+min(k,a₁−j+2) at k≥2.",
+      "quantifiers": "All positive natural k and every inclusion-maximal k-colorable set are quantified.",
+      "scope_and_credit": "The original source defines the common orders for the entire positive sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a₁=6,j=4 the sequence starts 6,10.",
+      "clause": "first-two-terms",
+      "conclusion": "The first term is prescribed and the second exceeds it by j.",
+      "definitions": "a 1 and a 2 are the orders at one and two colors.",
+      "dependencies": "Fixed upstream BoyerWellHuedFirstGap.result at 0df1cb3a6635a0965c8f659a18e9ed68d84e67a8, lines 253–291.",
+      "hypotheses": "The graph must have the full well-hued sequence.",
+      "nonvacuity": "For m=a₁−j+2 and r=j−2, the corona has a₁=m+r, and its common two-color order is m+2r+2=a₁+j.",
+      "quantifiers": "Both equations apply to the same witnessed graph and sequence.",
+      "scope_and_credit": "The source poses existence for this full first-gap range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6819b5847f41544e0973b6c508df689ae37d48ccc13b8aec36a225266f69356d",
+  "repository": "lean4human/L4H-20261208-074310-6176-BoyerWellHuedFirstGap",
+  "reviewer_operation": "site-review-5-Fv_kXJ4J_2NqVPqYcVjb_99jYO5pG00oFspXOqwSk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two occurrences of the question in the fixed arXiv v1 and the frozen manuscript agree on the full inclusive gap interval and connectedness. The target has exactly the two quantified parameters, finite simple graph and sequence witnesses, the two specified orders, and the condition at each positive k. Maximality is inclusion-maximality of the induced colorable vertex subsets, with independent recoloring on each test. All graph isomorphism types in the source can be represented by finite Type-level carriers. Maximal sets exist for every positive k by finiteness and colorability of the empty set. The proposition therefore captures the complete affirmative assertion. Independent compilation of the frozen Target.lean, the fixed upstream declaration, and the exact solution establishes that assertion with standard axioms.",
+  "source_digest": "5041eecaf18fa11c1c4853af99e1b0867b893a4a46be5a7b9b8d9697373c3d2c",
+  "target_id": "proposition"
+}
